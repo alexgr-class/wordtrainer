@@ -24,3 +24,7 @@
 pytest
 ```
 
+```mermaid
+flowchart TB
+    A --> B
+```
