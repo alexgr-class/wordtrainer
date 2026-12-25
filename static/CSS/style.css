@@ -1,1 +1,14 @@
+.trainer-container {
+  max-width: 600px;
+}
 
+.option-btn {
+  min-height: 54px;
+  font-size: 1.05rem;
+  transition: opacity 0.15s ease;
+}
+
+.option-btn.hint-hidden {
+  opacity: 0.25;
+  pointer-events: none;
+}
