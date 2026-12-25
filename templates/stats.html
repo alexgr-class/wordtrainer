@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Статистика — WordTrainer{% endblock %}
+
+{% block content %}
+<h2 class="h4 mb-3">Статистика ({{ current_language.name if current_language else '' }})</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <div class="small text-muted">Всего слов</div>
+      <div class="fs-4 fw-bold">{{ summary.total_words }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <div class="small text-muted">Изучено</div>
+      <div class="fs-4 fw-bold text-success">{{ summary.learned_words }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <div class="small text-muted">На сегодня</div>
+      <div class="fs-4 fw-bold text-primary">{{ summary.due_today }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <div class="small text-muted">Новых доступно</div>
+      <div class="fs-4 fw-bold text-info">{{ summary.new_available_today }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <div class="small text-muted">Всего ответов</div>
+      <div class="fs-4 fw-bold">{{ summary.total_reviews }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="card border-0 shadow-sm text-center p-3">
+      <div class="small text-muted">Точность</div>
+      <div class="fs-4 fw-bold text-dark">{{ summary.accuracy_percent }}%</div>
+    </div>
+  </div>
+</div>
+
+{% if daily_activity %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm p-3">
+      <h3 class="h6 mb-3">Количество ответов по дням</h3>
+      <canvas id="answersChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm p-3">
+      <h3 class="h6 mb-3">Доля правильных ответов по дням (%)</h3>
+      <canvas id="accuracyChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="card border-0 shadow-sm p-4 text-center text-muted">
+  История ответов по текущему языку пока пуста. Пройдите первую тренировку, чтобы увидеть графики.
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if daily_activity %}
+<script>
+  window.DAILY_ACTIVITY = {{ daily_activity|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/stats.js') }}"></script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}{{ deck.name }} — Слова{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <a href="{{ url_for('decks.list_decks') }}" class="text-decoration-none small">&larr; К колодам</a>
+    <h2 class="h4 mb-0 mt-1">{{ deck.name }} <span class="badge bg-secondary fs-6">{{ deck.language_name }}</span></h2>
+    {% if deck.description %}
+      <p class="text-muted small mb-0">{{ deck.description }}</p>
+    {% endif %}
+  </div>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addWordModal">
+    + Добавить слово
+  </button>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Слово</th>
+          <th>Перевод</th>
+          <th>Часть речи</th>
+          <th>Статус / Повтор</th>
+          <th class="text-end">Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for w in words %}
+        <tr>
+          <td>
+            <div class="fw-semibold">{{ w.word }}</div>
+            {% if w.example %}
+              <div class="text-muted small fst-italic">{{ w.example }}</div>
+            {% endif %}
+          </td>
+          <td>{{ w.translation }}</td>
+          <td><span class="badge bg-light text-dark border">{{ w.category }}</span></td>
+          <td>
+            {% if w.due_date %}
+              <span class="small">{{ w.due_date }}</span>
+              {% if w.repetitions >= 3 %}
+                <span class="badge bg-success ms-1">Изучено</span>
+              {% endif %}
+            {% else %}
+              <span class="badge bg-info text-dark">Новое</span>
+            {% endif %}
+          </td>
+          <td class="text-end text-nowrap">
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editWordModal{{ w.id }}">
+              Изменить
+            </button>
+            <form method="post"
+                  action="{{ url_for('words.delete_word', word_id=w.id) }}"
+                  class="d-inline"
+                  onsubmit="return confirm('Удалить слово «{{ w.word }}»?');">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-4">В этой колоде пока нет слов.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Модальное окно добавления слова -->
+<div class="modal fade" id="addWordModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="post" action="{{ url_for('words.create_word', deck_id=deck.id) }}" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Добавить слово</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Слово *</label>
+          <input type="text" name="word" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Перевод *</label>
+          <input type="text" name="translation" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Часть речи *</label>
+          <select name="category" class="form-select">
+            {% for cat in categories %}
+              <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Пример употребления</label>
+          <textarea name="example" class="form-control" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+        <button type="submit" class="btn btn-primary">Добавить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Модальные окна редактирования слов -->
+{% for w in words %}
+<div class="modal fade" id="editWordModal{{ w.id }}" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="post" action="{{ url_for('words.edit_word', word_id=w.id) }}" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Редактировать слово</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Слово *</label>
+          <input type="text" name="word" class="form-control" value="{{ w.word }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Перевод *</label>
+          <input type="text" name="translation" class="form-control" value="{{ w.translation }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Часть речи *</label>
+          <select name="category" class="form-select">
+            {% for cat in categories %}
+              <option value="{{ cat }}" {% if cat == w.category %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Пример употребления</label>
+          <textarea name="example" class="form-control" rows="2">{{ w.example or '' }}</textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

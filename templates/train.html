@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Тренировка — WordTrainer{% endblock %}
+
+{% block content %}
+<div class="trainer-container mx-auto">
+  {% if insufficient_warning %}
+    <div class="alert alert-warning">
+      В словаре текущего языка менее 4 уникальных слов. Добавьте больше слов для полноценного выбора из 4 вариантов.
+    </div>
+  {% endif %}
+
+  {% if not cards %}
+    <div class="card border-0 shadow-sm text-center p-4">
+      <h3 class="h5 mb-2">Нет слов для тренировки на сегодня</h3>
+      <p class="text-muted mb-3">Все запланированные слова пройдены или словарь пуст.</p>
+      <div>
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">На дашборд</a>
+      </div>
+    </div>
+  {% else %}
+    <div id="sessionArea">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="small text-muted" id="deckLabel"></span>
+        <span class="small fw-semibold" id="progressText">1 / {{ cards|length }}</span>
+      </div>
+      <div class="progress mb-4" style="height: 8px;">
+        <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%;"></div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 text-center">
+          <div class="mb-2">
+            <span id="wordCategory" class="badge bg-secondary"></span>
+          </div>
+          <h2 id="wordText" class="display-6 fw-bold mb-4"></h2>
+
+          <div id="optionsGrid" class="row g-2 mb-3"></div>
+
+          <div id="hintContainer" class="row justify-content-center mt-5 mb-2">
+            <div class="col-6">
+              <button id="hintBtn" type="button" class="btn btn-outline-secondary w-100 option-btn">
+                Подсказка 50/50
+              </button>
+            </div>
+          </div>
+
+          <div id="feedbackBox" class="d-none border-top pt-3 mt-3 text-start">
+            <div id="feedbackStatus" class="fw-semibold mb-1"></div>
+            <div>Перевод: <strong id="feedbackTranslation"></strong></div>
+            <div id="feedbackExample" class="text-muted fst-italic mt-1"></div>
+            <div class="text-end mt-3">
+              <button id="nextBtn" type="button" class="btn btn-primary">Далее &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="doneArea" class="card border-0 shadow-sm text-center p-4 d-none">
+      <h3 class="h4 mb-2">Тренировка завершена!</h3>
+      <p id="doneStats" class="text-muted mb-3"></p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">На дашборд</a>
+        <a href="{{ url_for('stats.stats_page') }}" class="btn btn-outline-primary">Статистика</a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if cards %}
+<script>
+  window.TRAIN_CARDS = {{ cards|tojson }};
+  window.TRAIN_ANSWER_URL = "{{ url_for('training.api_train_answer') }}";
+</script>
+<script src="{{ url_for('static', filename='js/train.js') }}"></script>
+{% endif %}
+{% endblock %}

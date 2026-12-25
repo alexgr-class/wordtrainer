@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Настройки — WordTrainer{% endblock %}
+
+{% block content %}
+<h2 class="h4 mb-4">Настройки</h2>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h3 class="h5 mb-3">Основные параметры</h3>
+        <form method="post" action="{{ url_for('settings.settings_page') }}">
+          <div class="mb-3">
+            <label for="currentLang" class="form-label">Текущий изучаемый язык</label>
+            <select id="currentLang" name="current_language_id" class="form-select">
+              {% for lang in languages %}
+                <option value="{{ lang.id }}" {% if lang.id == current_lang_id %}selected{% endif %}>
+                  {{ lang.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="dailyLimit" class="form-label">Дневной лимит новых слов</label>
+            <input id="dailyLimit" type="number" name="daily_new_limit" min="1" max="500"
+                   class="form-control" value="{{ daily_limit }}" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm border-danger">
+      <div class="card-body">
+        <h3 class="h5 mb-2">Демонстрационные данные</h3>
+        <p class="text-muted small">
+          Очистит все колоды, слова, прогресс и историю ответов, а затем загрузит встроенный демонстрационный набор.
+          Ваши настройки языка и лимита сохранятся.
+        </p>
+        <form method="post"
+              action="{{ url_for('settings.reset_demo') }}"
+              onsubmit="return confirm('Вы уверены? Все текущие колоды, слова и статистика будут удалены и заменены демо-данными.');">
+          <button type="submit" class="btn btn-outline-danger">
+            Сбросить данные и загрузить демо
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h3 class="h5 mb-3">Справочник языков</h3>
+        <form method="post" action="{{ url_for('settings.add_language') }}" class="input-group mb-3">
+          <input type="text" name="name" class="form-control" maxlength="50"
+                 placeholder="Название нового языка..." required>
+          <button type="submit" class="btn btn-outline-primary">Добавить</button>
+        </form>
+
+        <ul class="list-group list-group-flush">
+          {% for lang in languages %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <div>
+              <span class="fw-semibold">{{ lang.name }}</span>
+              <span class="text-muted small ms-1">(колод: {{ lang.decks_count }})</span>
+            </div>
+            <form method="post"
+                  action="{{ url_for('settings.delete_language', lang_id=lang.id) }}"
+                  onsubmit="return confirm('Удалить язык «{{ lang.name }}»?');">
+              <button type="submit"
+                      class="btn btn-sm btn-outline-danger"
+                      {% if lang.decks_count > 0 %}disabled title="Нельзя удалить язык, к которому привязаны колоды"{% endif %}>
+                Удалить
+              </button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

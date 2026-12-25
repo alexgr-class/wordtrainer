@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}WordTrainer{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{{ url_for('dashboard.index') }}">WordTrainer</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'dashboard.index' %}active{% endif %}"
+               href="{{ url_for('dashboard.index') }}">Дашборд</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.blueprint in ('decks', 'words') %}active{% endif %}"
+               href="{{ url_for('decks.list_decks') }}">Колоды</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.blueprint == 'stats' %}active{% endif %}"
+               href="{{ url_for('stats.stats_page') }}">Статистика</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.blueprint == 'settings' %}active{% endif %}"
+               href="{{ url_for('settings.settings_page') }}">Настройки</a>
+          </li>
+        </ul>
+        {% if current_language %}
+        <a href="{{ url_for('settings.settings_page') }}"
+           class="btn btn-outline-light btn-sm"
+           title="Сменить изучаемый язык">
+          Язык: {{ current_language.name }}
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Колоды — WordTrainer{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h2 class="h4 mb-0">Колоды</h2>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createDeckModal">
+    + Новая колода
+  </button>
+</div>
+
+<form method="get" action="{{ url_for('decks.list_decks') }}" class="row g-2 align-items-center mb-3">
+  <div class="col-auto">
+    <label for="langFilter" class="col-form-label">Фильтр по языку:</label>
+  </div>
+  <div class="col-auto">
+    <select id="langFilter" name="language_id" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="">Все языки</option>
+      {% for lang in languages %}
+        <option value="{{ lang.id }}" {% if selected_lang_id == lang.id %}selected{% endif %}>
+          {{ lang.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Название</th>
+          <th>Язык</th>
+          <th class="text-center">Слов</th>
+          <th class="text-center">К повторению</th>
+          <th class="text-end">Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for deck in decks %}
+        <tr>
+          <td>
+            <a href="{{ url_for('words.list_words', deck_id=deck.id) }}" class="fw-semibold text-decoration-none">
+              {{ deck.name }}
+            </a>
+            {% if deck.description %}
+              <div class="text-muted small">{{ deck.description }}</div>
+            {% endif %}
+          </td>
+          <td><span class="badge bg-secondary">{{ deck.language_name }}</span></td>
+          <td class="text-center">{{ deck.words_count }}</td>
+          <td class="text-center">{{ deck.due_count or 0 }}</td>
+          <td class="text-end text-nowrap">
+            <a href="{{ url_for('words.list_words', deck_id=deck.id) }}" class="btn btn-sm btn-outline-primary">
+              Открыть
+            </a>
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editDeckModal{{ deck.id }}">
+              Изменить
+            </button>
+            <form method="post"
+                  action="{{ url_for('decks.delete_deck', deck_id=deck.id) }}"
+                  class="d-inline"
+                  onsubmit="return confirm('Удалить колоду «{{ deck.name }}» вместе со всеми словами, прогрессом и историей ответов?');">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-4">Колоды не найдены. Создайте первую колоду.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Модальное окно создания колоды -->
+<div class="modal fade" id="createDeckModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="post" action="{{ url_for('decks.create_deck') }}" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Новая колода</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Название *</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Язык *</label>
+          <select name="language_id" class="form-select">
+            {% for lang in languages %}
+              <option value="{{ lang.id }}" {% if lang.id == current_lang_id %}selected{% endif %}>
+                {{ lang.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Или добавить новый язык (опционально)</label>
+          <input type="text" name="new_language" class="form-control" maxlength="50" placeholder="Например, Японский">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Описание</label>
+          <textarea name="description" class="form-control" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+        <button type="submit" class="btn btn-primary">Создать</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Модальные окна редактирования колод -->
+{% for deck in decks %}
+<div class="modal fade" id="editDeckModal{{ deck.id }}" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="post" action="{{ url_for('decks.edit_deck', deck_id=deck.id) }}" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Редактировать колоду</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Название *</label>
+          <input type="text" name="name" class="form-control" value="{{ deck.name }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Язык *</label>
+          <select name="language_id" class="form-select" required>
+            {% for lang in languages %}
+              <option value="{{ lang.id }}" {% if lang.id == deck.language_id %}selected{% endif %}>
+                {{ lang.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Описание</label>
+          <textarea name="description" class="form-control" rows="2">{{ deck.description or '' }}</textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

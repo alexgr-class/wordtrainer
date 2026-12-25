@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Дашборд — WordTrainer{% endblock %}
+
+{% block content %}
+{% if show_demo_banner %}
+<div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-3 shadow-sm">
+  <div>
+    <strong>Добро пожаловать в WordTrainer!</strong><br/>
+    Ваш словарь пока пуст. Загрузить демонстрационный набор (5 колод по 20 английских слов)?
+  </div>
+  <div class="d-flex gap-2">
+    <form method="post" action="{{ url_for('dashboard.load_demo') }}">
+      <button type="submit" class="btn btn-primary btn-sm">Да, загрузить демо</button>
+    </form>
+    <form method="post" action="{{ url_for('dashboard.dismiss_demo') }}">
+      <button type="submit" class="btn btn-outline-secondary btn-sm">Нет</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">Сводка на сегодня ({{ current_language.name if current_language else '' }})</h2>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="text-muted small">К повторению</div>
+        <div class="display-6 fw-bold text-primary">{{ summary.due_today }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="text-muted small">Новых слов на сегодня</div>
+        <div class="display-6 fw-bold text-success">{{ summary.new_available_today }} / {{ summary.daily_new_limit }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="text-muted small">Изучено слов</div>
+        <div class="display-6 fw-bold text-dark">{{ summary.learned_words }} / {{ summary.total_words }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <h3 class="h5 mb-3">Начать занятие</h3>
+    <div class="mb-3" style="max-width: 420px;">
+      <label for="deckSelect" class="form-label">Выбор колоды</label>
+      <select id="deckSelect" class="form-select">
+        <option value="">Все колоды ({{ current_language.name if current_language else '' }})</option>
+        {% for deck in decks %}
+          <option value="{{ deck.id }}">{{ deck.name }} ({{ deck.total_words }} слов)</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a id="startTrainBtn"
+         href="{{ url_for('training.train_page') }}"
+         class="btn btn-primary btn-lg {% if summary.due_today == 0 and summary.new_available_today == 0 %}disabled{% endif %}">
+        Тренировка (4 варианта)
+      </a>
+      <a id="startQuickBtn"
+         href="{{ url_for('training.quick_review_page') }}"
+         class="btn btn-outline-primary btn-lg {% if summary.due_today == 0 %}disabled{% endif %}">
+        Быстрое повторение ({{ summary.due_today }})
+      </a>
+    </div>
+    {% if summary.due_today == 0 and summary.new_available_today == 0 %}
+      <p class="text-muted small mt-3 mb-0">
+        На сегодня все доступные слова пройдены, либо словарь текущего языка пуст.
+      </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const deckSelect = document.getElementById('deckSelect');
+  const startTrainBtn = document.getElementById('startTrainBtn');
+  const startQuickBtn = document.getElementById('startQuickBtn');
+  const baseTrainUrl = "{{ url_for('training.train_page') }}";
+  const baseQuickUrl = "{{ url_for('training.quick_review_page') }}";
+
+  deckSelect.addEventListener('change', () => {
+    const val = deckSelect.value;
+    const suffix = val ? `?deck_id=${encodeURIComponent(val)}` : '';
+    startTrainBtn.href = baseTrainUrl + suffix;
+    startQuickBtn.href = baseQuickUrl + suffix;
+  });
+</script>
+{% endblock %}
