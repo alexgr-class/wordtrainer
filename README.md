@@ -26,5 +26,34 @@ pytest
 
 ```mermaid
 flowchart TB
-    A --> B
+    subgraph Client ["Клиент (браузер)"]
+        UI["HTML / Bootstrap 5 / Chart.js"]
+    end
+
+    subgraph Server ["Веб-приложение (Python 3 + Flask)"]
+        BP["Flask Blueprints<br/>(dashboard, decks, words, training, stats, settings)"]
+        TPL["Шаблоны Jinja2"]
+
+        subgraph Logic ["Слой бизнес-логики"]
+            SM2["SM2Calculator"]
+            Queue["QueueService"]
+            Dist["DistractorService"]
+            Stats["StatsService"]
+            Demo["DemoLoader"]
+        end
+
+        DAL["Database (DAL)"]
+    end
+
+    subgraph Storage ["Хранилище"]
+        DB[("SQLite<br/>wordtrainer.db")]
+        JSON[("data/demodata.json")]
+    end
+
+    UI <-->|HTTP / HTML / JSON| BP
+    BP --> TPL
+    BP --> Logic
+    Logic --> DAL
+    Demo --> JSON
+    DAL <-->|SQL| DB
 ```
