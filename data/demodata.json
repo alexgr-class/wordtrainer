@@ -1,0 +1,635 @@
+{
+  "language": "английский",
+  "decks": [
+    {
+      "name": "Базовая лексика",
+      "description": "Повседневные слова и выражения для начинающих",
+      "words": [
+        {
+          "word": "apple",
+          "translation": "яблоко",
+          "category": "существительное",
+          "example": "I eat an apple every morning."
+        },
+        {
+          "word": "book",
+          "translation": "книга",
+          "category": "существительное",
+          "example": "This book is very interesting."
+        },
+        {
+          "word": "house",
+          "translation": "дом",
+          "category": "существительное",
+          "example": "Their house is near the park."
+        },
+        {
+          "word": "water",
+          "translation": "вода",
+          "category": "существительное",
+          "example": "Please give me a glass of water."
+        },
+        {
+          "word": "friend",
+          "translation": "друг",
+          "category": "существительное",
+          "example": "He is my best friend."
+        },
+        {
+          "word": "morning",
+          "translation": "утро",
+          "category": "существительное",
+          "example": "The morning air feels fresh."
+        },
+        {
+          "word": "window",
+          "translation": "окно",
+          "category": "существительное",
+          "example": "Open the window, please."
+        },
+        {
+          "word": "run",
+          "translation": "бежать",
+          "category": "глагол",
+          "example": "I run in the park every day."
+        },
+        {
+          "word": "read",
+          "translation": "читать",
+          "category": "глагол",
+          "example": "She likes to read before sleep."
+        },
+        {
+          "word": "write",
+          "translation": "писать",
+          "category": "глагол",
+          "example": "Write your name at the top."
+        },
+        {
+          "word": "speak",
+          "translation": "говорить",
+          "category": "глагол",
+          "example": "Do you speak English?"
+        },
+        {
+          "word": "listen",
+          "translation": "слушать",
+          "category": "глагол",
+          "example": "Listen carefully to the instructions."
+        },
+        {
+          "word": "learn",
+          "translation": "учить",
+          "category": "глагол",
+          "example": "We learn new words every week."
+        },
+        {
+          "word": "happy",
+          "translation": "счастливый",
+          "category": "прилагательное",
+          "example": "She looks very happy today."
+        },
+        {
+          "word": "fast",
+          "translation": "быстрый",
+          "category": "прилагательное",
+          "example": "This train is very fast."
+        },
+        {
+          "word": "quiet",
+          "translation": "тихий",
+          "category": "прилагательное",
+          "example": "It is a quiet neighborhood."
+        },
+        {
+          "word": "important",
+          "translation": "важный",
+          "category": "прилагательное",
+          "example": "Sleep is important for your health."
+        },
+        {
+          "word": "always",
+          "translation": "всегда",
+          "category": "наречие",
+          "example": "He always arrives on time."
+        },
+        {
+          "word": "quickly",
+          "translation": "быстро",
+          "category": "наречие",
+          "example": "She quickly finished the task."
+        },
+        {
+          "word": "usually",
+          "translation": "обычно",
+          "category": "наречие",
+          "example": "I usually drink tea in the evening."
+        }
+      ]
+    },
+    {
+      "name": "Путешествия и транспорт",
+      "description": "Полезная лексика для поездок, аэропорта и отелей",
+      "words": [
+        {
+          "word": "airport",
+          "translation": "аэропорт",
+          "category": "существительное",
+          "example": "We arrived at the airport two hours early."
+        },
+        {
+          "word": "ticket",
+          "translation": "билет",
+          "category": "существительное",
+          "example": "Keep your ticket until the end of the trip."
+        },
+        {
+          "word": "luggage",
+          "translation": "багаж",
+          "category": "существительное",
+          "example": "My luggage is quite heavy."
+        },
+        {
+          "word": "passport",
+          "translation": "паспорт",
+          "category": "существительное",
+          "example": "Do not forget your passport at home."
+        },
+        {
+          "word": "flight",
+          "translation": "рейс",
+          "category": "существительное",
+          "example": "Our flight was delayed by an hour."
+        },
+        {
+          "word": "hotel",
+          "translation": "отель",
+          "category": "существительное",
+          "example": "The hotel is close to the city center."
+        },
+        {
+          "word": "station",
+          "translation": "вокзал",
+          "category": "существительное",
+          "example": "The train leaves from the central station."
+        },
+        {
+          "word": "route",
+          "translation": "маршрут",
+          "category": "существительное",
+          "example": "We chose the shortest route on the map."
+        },
+        {
+          "word": "depart",
+          "translation": "отправляться",
+          "category": "глагол",
+          "example": "The bus will depart at 8 AM."
+        },
+        {
+          "word": "arrive",
+          "translation": "прибывать",
+          "category": "глагол",
+          "example": "What time do we arrive in Rome?"
+        },
+        {
+          "word": "book (reserve)",
+          "translation": "бронировать",
+          "category": "глагол",
+          "example": "Let's book a room in advance."
+        },
+        {
+          "word": "explore",
+          "translation": "исследовать",
+          "category": "глагол",
+          "example": "We love to explore old streets."
+        },
+        {
+          "word": "pack",
+          "translation": "собирать вещи",
+          "category": "глагол",
+          "example": "I need to pack my suitcase tonight."
+        },
+        {
+          "word": "cancel",
+          "translation": "отменять",
+          "category": "глагол",
+          "example": "They had to cancel the excursion."
+        },
+        {
+          "word": "direct",
+          "translation": "прямой",
+          "category": "прилагательное",
+          "example": "Is there a direct flight to Madrid?"
+        },
+        {
+          "word": "crowded",
+          "translation": "переполненный",
+          "category": "прилагательное",
+          "example": "The subway is crowded during rush hour."
+        },
+        {
+          "word": "comfortable",
+          "translation": "удобный",
+          "category": "прилагательное",
+          "example": "These seats are very comfortable."
+        },
+        {
+          "word": "abroad",
+          "translation": "за границей",
+          "category": "наречие",
+          "example": "She has never traveled abroad before."
+        },
+        {
+          "word": "nearby",
+          "translation": "поблизости",
+          "category": "наречие",
+          "example": "There is a good cafe nearby."
+        },
+        {
+          "word": "straight",
+          "translation": "прямо",
+          "category": "наречие",
+          "example": "Go straight and then turn left."
+        }
+      ]
+    },
+    {
+      "name": "IT и технологии",
+      "description": "Термины разработки программного обеспечения и компьютеров",
+      "words": [
+        {
+          "word": "database",
+          "translation": "база данных",
+          "category": "существительное",
+          "example": "The application stores records in a local database."
+        },
+        {
+          "word": "server",
+          "translation": "сервер",
+          "category": "существительное",
+          "example": "The web server responds within milliseconds."
+        },
+        {
+          "word": "network",
+          "translation": "сеть",
+          "category": "существительное",
+          "example": "Check your network connection first."
+        },
+        {
+          "word": "algorithm",
+          "translation": "алгоритм",
+          "category": "существительное",
+          "example": "This algorithm schedules word reviews efficiently."
+        },
+        {
+          "word": "interface",
+          "translation": "интерфейс",
+          "category": "существительное",
+          "example": "Users appreciate a clean interface."
+        },
+        {
+          "word": "query",
+          "translation": "запрос",
+          "category": "существительное",
+          "example": "The SQL query returned twelve rows."
+        },
+        {
+          "word": "backup",
+          "translation": "резервная копия",
+          "category": "существительное",
+          "example": "Always make a backup before upgrading."
+        },
+        {
+          "word": "variable",
+          "translation": "переменная",
+          "category": "существительное",
+          "example": "Give each variable a meaningful name."
+        },
+        {
+          "word": "compile",
+          "translation": "компилировать",
+          "category": "глагол",
+          "example": "It takes a minute to compile the project."
+        },
+        {
+          "word": "debug",
+          "translation": "отлаживать",
+          "category": "глагол",
+          "example": "We spent an hour trying to debug the issue."
+        },
+        {
+          "word": "deploy",
+          "translation": "разворачивать",
+          "category": "глагол",
+          "example": "They deploy updates every Friday."
+        },
+        {
+          "word": "encrypt",
+          "translation": "шифровать",
+          "category": "глагол",
+          "example": "The system will encrypt sensitive data."
+        },
+        {
+          "word": "validate",
+          "translation": "проверять корректность",
+          "category": "глагол",
+          "example": "Validate user input before saving it."
+        },
+        {
+          "word": "update",
+          "translation": "обновлять",
+          "category": "глагол",
+          "example": "Remember to update your dependencies."
+        },
+        {
+          "word": "reliable",
+          "translation": "надёжный",
+          "category": "прилагательное",
+          "example": "SQLite is a reliable embedded database."
+        },
+        {
+          "word": "scalable",
+          "translation": "масштабируемый",
+          "category": "прилагательное",
+          "example": "They designed a scalable architecture."
+        },
+        {
+          "word": "secure",
+          "translation": "безопасный",
+          "category": "прилагательное",
+          "example": "Use a secure password for your account."
+        },
+        {
+          "word": "automatically",
+          "translation": "автоматически",
+          "category": "наречие",
+          "example": "Tests run automatically on every commit."
+        },
+        {
+          "word": "locally",
+          "translation": "локально",
+          "category": "наречие",
+          "example": "The trainer runs completely locally."
+        },
+        {
+          "word": "efficiently",
+          "translation": "эффективно",
+          "category": "наречие",
+          "example": "The script processes files efficiently."
+        }
+      ]
+    },
+    {
+      "name": "Работа и карьера",
+      "description": "Деловая лексика для офиса, встреч и проектов",
+      "words": [
+        {
+          "word": "deadline",
+          "translation": "крайний срок",
+          "category": "существительное",
+          "example": "We must meet the project deadline."
+        },
+        {
+          "word": "meeting",
+          "translation": "встреча",
+          "category": "существительное",
+          "example": "The team meeting starts at ten."
+        },
+        {
+          "word": "salary",
+          "translation": "зарплата",
+          "category": "существительное",
+          "example": "They offered a competitive salary."
+        },
+        {
+          "word": "colleague",
+          "translation": "коллега",
+          "category": "существительное",
+          "example": "My colleague helped me with the report."
+        },
+        {
+          "word": "schedule",
+          "translation": "расписание",
+          "category": "существительное",
+          "example": "Check your schedule for tomorrow."
+        },
+        {
+          "word": "experience",
+          "translation": "опыт",
+          "category": "существительное",
+          "example": "She has five years of experience in design."
+        },
+        {
+          "word": "report",
+          "translation": "отчёт",
+          "category": "существительное",
+          "example": "Please send the monthly report today."
+        },
+        {
+          "word": "task",
+          "translation": "задача",
+          "category": "существительное",
+          "example": "Break the big task into smaller steps."
+        },
+        {
+          "word": "manage",
+          "translation": "управлять",
+          "category": "глагол",
+          "example": "He knows how to manage a large team."
+        },
+        {
+          "word": "approve",
+          "translation": "утверждать",
+          "category": "глагол",
+          "example": "The director will approve the budget."
+        },
+        {
+          "word": "negotiate",
+          "translation": "вести переговоры",
+          "category": "глагол",
+          "example": "We need to negotiate better terms."
+        },
+        {
+          "word": "collaborate",
+          "translation": "сотрудничать",
+          "category": "глагол",
+          "example": "Our departments collaborate closely."
+        },
+        {
+          "word": "present",
+          "translation": "представлять",
+          "category": "глагол",
+          "example": "I will present the results on Monday."
+        },
+        {
+          "word": "achieve",
+          "translation": "достигать",
+          "category": "глагол",
+          "example": "Together we can achieve this goal."
+        },
+        {
+          "word": "responsible",
+          "translation": "ответственный",
+          "category": "прилагательное",
+          "example": "She is responsible for client support."
+        },
+        {
+          "word": "urgent",
+          "translation": "срочный",
+          "category": "прилагательное",
+          "example": "This is an urgent request from finance."
+        },
+        {
+          "word": "flexible",
+          "translation": "гибкий",
+          "category": "прилагательное",
+          "example": "The company offers flexible working hours."
+        },
+        {
+          "word": "promptly",
+          "translation": "оперативно",
+          "category": "наречие",
+          "example": "He replied promptly to the email."
+        },
+        {
+          "word": "remotely",
+          "translation": "удалённо",
+          "category": "наречие",
+          "example": "Half of our team works remotely."
+        },
+        {
+          "word": "carefully",
+          "translation": "внимательно",
+          "category": "наречие",
+          "example": "Review the contract carefully before signing."
+        }
+      ]
+    },
+    {
+      "name": "Еда и напитки",
+      "description": "Продукты, приготовление пищи и заказ в кафе",
+      "words": [
+        {
+          "word": "bread",
+          "translation": "хлеб",
+          "category": "существительное",
+          "example": "Fresh bread smells wonderful."
+        },
+        {
+          "word": "cheese",
+          "translation": "сыр",
+          "category": "существительное",
+          "example": "Add some grated cheese on top."
+        },
+        {
+          "word": "soup",
+          "translation": "суп",
+          "category": "существительное",
+          "example": "Hot soup is great in winter."
+        },
+        {
+          "word": "salad",
+          "translation": "салат",
+          "category": "существительное",
+          "example": "I ordered a green salad for lunch."
+        },
+        {
+          "word": "coffee",
+          "translation": "кофе",
+          "category": "существительное",
+          "example": "Would you like a cup of coffee?"
+        },
+        {
+          "word": "dessert",
+          "translation": "десерт",
+          "category": "существительное",
+          "example": "We shared a chocolate dessert."
+        },
+        {
+          "word": "recipe",
+          "translation": "рецепт",
+          "category": "существительное",
+          "example": "This pasta recipe is very simple."
+        },
+        {
+          "word": "ingredient",
+          "translation": "ингредиент",
+          "category": "существительное",
+          "example": "Honey is the key ingredient in this sauce."
+        },
+        {
+          "word": "cook",
+          "translation": "готовить",
+          "category": "глагол",
+          "example": "I love to cook dinner on weekends."
+        },
+        {
+          "word": "bake",
+          "translation": "выпекать",
+          "category": "глагол",
+          "example": "She decided to bake an apple pie."
+        },
+        {
+          "word": "boil",
+          "translation": "кипятить",
+          "category": "глагол",
+          "example": "Boil the water before adding the pasta."
+        },
+        {
+          "word": "fry",
+          "translation": "жарить",
+          "category": "глагол",
+          "example": "Fry the onions until they turn golden."
+        },
+        {
+          "word": "taste",
+          "translation": "пробовать на вкус",
+          "category": "глагол",
+          "example": "Taste the soup and add salt if needed."
+        },
+        {
+          "word": "serve",
+          "translation": "подавать",
+          "category": "глагол",
+          "example": "Serve the dish while it is still warm."
+        },
+        {
+          "word": "fresh",
+          "translation": "свежий",
+          "category": "прилагательное",
+          "example": "We bought fresh vegetables at the market."
+        },
+        {
+          "word": "spicy",
+          "translation": "острый",
+          "category": "прилагательное",
+          "example": "This curry is a bit too spicy for me."
+        },
+        {
+          "word": "sweet",
+          "translation": "сладкий",
+          "category": "прилагательное",
+          "example": "The strawberries are very sweet."
+        },
+        {
+          "word": "delicious",
+          "translation": "вкусный",
+          "category": "прилагательное",
+          "example": "Thank you, the dinner was delicious!"
+        },
+        {
+          "word": "slowly",
+          "translation": "медленно",
+          "category": "наречие",
+          "example": "Simmer the stew slowly for an hour."
+        },
+        {
+          "word": "lightly",
+          "translation": "слегка",
+          "category": "наречие",
+          "example": "Lightly toast the bread before serving."
+        }
+      ]
+    }
+  ]
+}
