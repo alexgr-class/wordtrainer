@@ -31,21 +31,29 @@ flowchart TB
     end
 
     subgraph Server ["Веб-приложение (Python 3 + Flask)"]
-        BP["Flask Blueprints<br/>(dashboard, decks, words, training, stats, settings)"]
-        TPL["Шаблоны Jinja2"]
+        subgraph Presentation ["Слой представления"]
+            TPL["Шаблоны Jinja2"]
+        end
+
+        subgraph Routing ["Слой маршрутизации"]
+            BP["Flask Blueprints<br/>(dashboard, decks, words, training, stats, settings)"]
+        end
 
         subgraph Logic ["Слой бизнес-логики"]
             SM2["SM2Calculator"]
             Queue["QueueService"]
             Dist["DistractorService"]
+            Training["TrainingService"]
             Stats["StatsService"]
             Demo["DemoLoader"]
         end
 
-        DAL["Database (DAL)"]
+        subgraph DataLayer ["Слой доступа к данным (DAL)"]
+            DAL["Database"]
+        end
     end
 
-    subgraph Storage ["Хранилище"]
+    subgraph Storage ["Слой хранения данных"]
         DB[("SQLite<br/>wordtrainer.db")]
         JSON[("data/demodata.json")]
     end
